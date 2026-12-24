@@ -60,7 +60,7 @@ check_legacy_domain() {
     echo -e "${YELLOW}请立即停止使用此副本，并从新域名重新获取：${NC}"
     echo "  ${PVE_TOOLS_OFFICIAL_BASE_URL}"
     echo -e "${YELLOW}如已安装 pvetools，请重新执行安装：${NC}"
-    echo "  bash <(curl -sSL ${PVE_TOOLS_OFFICIAL_BASE_URL}/PVE-Tools.sh) --install"
+    echo "  bash <(curl -fsSL ${PVE_TOOLS_CNB_ENTRY_URL}) --install"
     exit 1
 }
 
@@ -160,7 +160,7 @@ show_menu() {
     show_menu_option "6" "宿主机网络与防火墙 ${CYAN}( 网桥 / VLAN / Bond / 规则 )${NC}"
     show_menu_option "7" "存储与磁盘维护 ${CYAN}( 路径 / 挂载 / 清理 / Ceph )${NC}"
     show_menu_option "8" "诊断工具与项目信息 ${CYAN}( 系统信息 / 救砖 / 脚本管理 )${NC}"
-    show_menu_option "9" "安全中心 ${CYAN}( 风险检查 / SSH加固 / CVE修补 )${NC}"
+    show_menu_option "9" "安全中心 ${CYAN}( 风险检查 / SSH加固 / CVE修补 / 专项复查 )${NC}"
     show_menu_option "10" "第三方工具 ${CYAN}( CoolerControl / IT87驱动 / 社区脚本 )${NC}"
     show_menu_option "11" "获取帮助 ${CYAN}( 联系作者 / 付费咨询 / 社区 )${NC}"
     echo "$UI_DIVIDER"
@@ -196,7 +196,7 @@ EOF
                 exit 0
                 ;;
             --install)
-                log_info "当前已是本地安装版本；重新安装请在远程安装命令 bash <(curl -sSL https://pve.ciriu.com/PVE-Tools.sh) 后追加 --install 参数。"
+                log_info "当前已是本地安装版本；重新安装请在远程安装命令 bash <(curl -fsSL ${PVE_TOOLS_CNB_ENTRY_URL}) 后追加 --install 参数。"
                 ;;
             --uninstall)
                 check_root

@@ -8,7 +8,7 @@
 [![Shell Script](https://img.shields.io/badge/Shell-Script-4EAA25?logo=gnu-bash&logoColor=white)](https://www.gnu.org/software/bash/)
 [![Proxmox VE](https://img.shields.io/badge/Proxmox-VE%209.x-E57000?logo=proxmox&logoColor=white)](https://www.proxmox.com/)
 [![Debian](https://img.shields.io/badge/Debian-13%20(Trixie)-A81D33?logo=debian&logoColor=white)](https://www.debian.org/)
-[![Release](https://img.shields.io/badge/Release-v12.1.0-orange)](https://github.com/PVE-Tools/PVE-Tools-9/releases)
+[![Release](https://img.shields.io/badge/Release-v13.0.0-orange)](https://github.com/PVE-Tools/PVE-Tools-9/releases)
 
 <img src="./images/main.png" width="100%" alt="PVE Tools Pro" />
 
@@ -36,7 +36,7 @@
 - 删除浏览器书签中的旧域名，改为收藏 <https://pve.ciriu.com>
 - 检查本机 `hosts`、路由器 / AdGuard Home / Pi-hole 自定义解析与代理规则
 - 检查 Nginx / Caddy 等反向代理、监控探针与部署脚本中的旧域名
-- 更新安装命令：`bash <(curl -sSL https://pve.ciriu.com/PVE-Tools.sh)`
+- 更新安装命令：`bash <(curl -fsSL https://cnb.cool/xiyumio/PVE-Tools-Pro/-/git/raw/main/PVE-Tools.sh)`
 - 邮箱同步变更为 `Support@ciriu.com` / `contact@ciriu.com`
 
 旧域名保留与续费说明见 [域名迁移公告](https://pve.ciriu.com/about/domain-migration)。
@@ -58,12 +58,12 @@
 
 **如果您仍然心存疑虑，请不要使用本软件。**
 
-### 在线使用启动器安装
+### 在线使用启动器安装（默认 CNB 加速）
 
 在 PVE 终端粘贴执行（需要 Proxmox VE 9.0 以上并以 root 运行），启动器引导自动下载完整程序：
 
 ```bash
-bash <(curl -sSL https://pve.ciriu.com/PVE-Tools.sh)
+bash <(curl -fsSL https://cnb.cool/xiyumio/PVE-Tools-Pro/-/git/raw/main/PVE-Tools.sh)
 ```
 - PS: 缺少 curl 时先执行 `apt update && apt install curl -y`.
 - **快速体验**：默认回车一次性启动，不在系统留文件.
@@ -82,16 +82,18 @@ pvetools --uninstall  # 卸载并清理 /opt/pve-tools、日志、备份目录�
 
 ---
 
-### 离线使用？
+### 下载完整脚本后离线运行
+
+在联网设备上从以下任一地址下载完整脚本，再传到 PVE 主机。
 
 **中国大陆用户**
 ```bash
-wget https://cnb.cool/PVE-Tools/PVE-Tools-Pro/-/git/raw/main/PVE-Tools.sh
+wget https://cnb.cool/xiyumio/PVE-Tools-Pro/-/git/raw/dist/PVE-Tools.sh
 ```
 
 **国际用户**
 ```bash
-wget https://raw.githubusercontent.com/PVE-Tools/PVE-Tools-9/latest/download/PVE-Tools.sh
+wget https://github.com/PVE-Tools/PVE-Tools-9/releases/latest/download/PVE-Tools.sh
 ```
 
 **下载后运行方式**
@@ -119,6 +121,7 @@ chmod +x PVE-Tools.sh && bash PVE-Tools.sh
 - **GPU / PCI 直通**
   - Intel 核显虚拟化（SR-IOV / GVT-g）、Intel 核显直通（修改版 QEMU、ROM 下载、引导辅助）、NVIDIA 显卡管理（直通、驱动切换与监控、vGPU 风险引导）、AMD 独显 / 核显直通、通用 PCI 直通（IOMMU、RDM 单盘、NVMe / 磁盘 / 控制器直通）.
 - **安全与风险控制**
+  - **专项漏洞复查**（v13.0.0 Anastasya，菜单 **9 → 4**）按 2026 年 12 月的修复记录检查 PVE 权限、集群、控制台、SDN、虚拟机与容器组件，并核对 QEMU 运行进程和 KVM 运行内核。支持分项或全部复查，只读并提供处置建议。详见[漏洞清单、版本依据与复查步骤](./Docs/security-review-2026-12.md)。
   - 高风险操作「阅读确认 + 输入确认词」双重防护；关键操作前自动备份到 `/var/backups/pve-tools/`；带时间戳的审计日志与回滚引导.
 - **社区与第三方生态**
   - FastPVE 社区模板市场、Community Scripts 脚本合集、Modules 第三方功能模块市场（支持在线提交与安装），均附加风险确认流程.

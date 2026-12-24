@@ -3,8 +3,8 @@
 # Copyright (C) 2026 Ciriu Networks
 
 # 版本信息
-CURRENT_VERSION="12.1.0"
-BUILD_NICKNAME="Si"
+CURRENT_VERSION="13.0.0"
+BUILD_NICKNAME="Anastasya"
 VERSION_FILE_URL="https://raw.githubusercontent.com/PVE-Tools/PVE-Tools-9/main/VERSION"
 UPDATE_FILE_URL="https://raw.githubusercontent.com/PVE-Tools/PVE-Tools-9/main/UPDATE"
 # 自更新必须下载 Release 资产（构建产物单文件完整版）。
@@ -12,7 +12,8 @@ UPDATE_FILE_URL="https://raw.githubusercontent.com/PVE-Tools/PVE-Tools-9/main/UP
 PVE_TOOLS_SCRIPT_URL="https://github.com/PVE-Tools/PVE-Tools-9/releases/latest/download/PVE-Tools.sh"
 # CNB 镜像发布仓（腾讯云 CDN，国内直连快）：raw 直链格式 /-/git/raw/<分支>/<路径>。
 # main 分支同步自 GitHub；dist 分支由 CI 构建并发布单文件（自更新国内首选源）。
-PVE_TOOLS_CNB_RAW_BASE="https://cnb.cool/PVE-Tools/PVE-Tools-Pro/-/git/raw"
+PVE_TOOLS_CNB_RAW_BASE="https://cnb.cool/xiyumio/PVE-Tools-Pro/-/git/raw"
+PVE_TOOLS_CNB_ENTRY_URL="${PVE_TOOLS_CNB_RAW_BASE}/main/PVE-Tools.sh"
 VERSION_FILE_URL_CNB="${PVE_TOOLS_CNB_RAW_BASE}/main/VERSION"
 UPDATE_FILE_URL_CNB="${PVE_TOOLS_CNB_RAW_BASE}/main/UPDATE"
 PVE_TOOLS_SCRIPT_URL_CNB="${PVE_TOOLS_CNB_RAW_BASE}/dist/PVE-Tools.sh"

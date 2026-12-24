@@ -6,7 +6,7 @@
 # 触发条件：VERSION 变更，或 dist 分支产物版本落后/缺失（自愈补发）。
 # 发布语义为覆盖式 latest：dist 分支始终只有最新产物两个文件：
 #   PVE-Tools.sh / SHA256SUMS.txt
-# 用户侧固定下载地址：https://cnb.cool/PVE-Tools/PVE-Tools-Pro/-/git/raw/dist/PVE-Tools.sh
+# 用户侧固定下载地址：https://cnb.cool/xiyumio/PVE-Tools-Pro/-/git/raw/dist/PVE-Tools.sh
 
 set -e
 

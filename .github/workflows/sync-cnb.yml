@@ -1,5 +1,5 @@
 # GitHub main → CNB 镜像仓自动同步：合并到 main 后自动把代码推到
-# cnb.cool/PVE-Tools/PVE-Tools-Pro，触发其 .cnb.yml 流水线构建并发布 dist。
+# cnb.cool/xiyumio/PVE-Tools-Pro，触发其 .cnb.yml 流水线构建并发布 dist。
 # 使用 CNB 官方 git-sync 插件（https://cnb.cool/cnb/plugins/tencentcom/git-sync），
 # 镜像以固定 digest 引用（当前 latest 的多架构 index digest，经 Docker Registry
 # API 核实）；升级插件需显式更换 digest 并过 PR 审查，杜绝标签漂移供应链风险。
@@ -35,7 +35,7 @@ jobs:
       - name: Sync to CNB Repository
         uses: docker://tencentcom/git-sync@sha256:b7c4672616ddea5b89948dcd034610b29d37d8430e74b4bc83b421c963c25f77
         env:
-          PLUGIN_TARGET_URL: "https://cnb.cool/PVE-Tools/PVE-Tools-Pro.git"
+          PLUGIN_TARGET_URL: "https://cnb.cool/xiyumio/PVE-Tools-Pro.git"
           PLUGIN_AUTH_TYPE: "https"
           PLUGIN_USERNAME: "cnb"
           PLUGIN_PASSWORD: ${{ secrets.CNB_SYNC_TOKEN }}
