@@ -19,7 +19,7 @@
 # 2. GitHub Release 资产（海外/兜底）。
 # 仓库 main 分支不跟踪 dist/，raw 地址上没有 dist/PVE-Tools.sh，不要改回 raw 路径。
 PVE_TOOLS_RELEASE_BASE_URL="${PVE_TOOLS_RELEASE_BASE_URL:-https://github.com/PVE-Tools/PVE-Tools-9/releases}"
-PVE_TOOLS_CNB_RAW_BASE="${PVE_TOOLS_CNB_RAW_BASE:-https://cnb.cool/PVE-Tools/PVE-Tools-Pro/-/git/raw}"
+PVE_TOOLS_CNB_RAW_BASE="${PVE_TOOLS_CNB_RAW_BASE:-https://cnb.cool/xiyumio/PVE-Tools-Pro/-/git/raw}"
 PVE_TOOLS_CNB_DIST_URL="${PVE_TOOLS_CNB_DIST_URL:-$PVE_TOOLS_CNB_RAW_BASE/dist/PVE-Tools.sh}"
 PVE_TOOLS_REMOTE_DIST_URL="${PVE_TOOLS_REMOTE_DIST_URL:-$PVE_TOOLS_RELEASE_BASE_URL/latest/download/PVE-Tools.sh}"
 PVE_TOOLS_CONNECT_TIMEOUT="${PVE_TOOLS_CONNECT_TIMEOUT:-10}"
@@ -363,7 +363,7 @@ pve_tools_entry_require_root() {
     local action="$1"
     local self="${BASH_SOURCE[0]:-}"
     local entry_flag=""
-    local rerun_hint="sudo bash <(curl -sSL https://pve.ciriu.com/PVE-Tools.sh)"
+    local rerun_hint="sudo bash <(curl -fsSL ${PVE_TOOLS_CNB_RAW_BASE}/main/PVE-Tools.sh)"
 
     # 把入口模式翻译为解析器认可的 flag；run 对应默认行为（不带参数）
     case "$PVE_TOOLS_ENTRY_MODE" in

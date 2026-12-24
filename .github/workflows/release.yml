@@ -95,14 +95,14 @@ jobs:
             
             ### 使用方法
 
-            **Cloudflare 短域名（推荐）**
+            **CNB 加速启动器（稳定版）**
             ```bash
-            bash <(curl -sSL https://pve.ciriu.com/PVE-Tools.sh)
+            bash <(curl -fsSL https://cnb.cool/xiyumio/PVE-Tools-Pro/-/git/raw/main/PVE-Tools.sh)
             ```
 
-            **中国大陆网络**
+            **CNB 完整脚本（稳定版）**
             ```bash
-            bash <(curl -sSL https://ghfast.top/https://github.com/PVE-Tools/PVE-Tools-9/releases/latest/download/PVE-Tools.sh)
+            bash <(curl -fsSL https://cnb.cool/xiyumio/PVE-Tools-Pro/-/git/raw/dist/PVE-Tools.sh)
             ```
 
             **国际网络**

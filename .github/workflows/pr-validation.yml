@@ -30,6 +30,11 @@ jobs:
           bash build.sh
           bash -n dist/PVE-Tools.sh
 
+      - name: PVE, QEMU and KVM security review regression tests
+        run: |
+          shellcheck -f gcc src/modules/09-security/security-review.sh tests/security-review-test.sh
+          bash tests/security-review-test.sh
+
       - name: APT source and menu regression tests
         run: |
           shellcheck -f gcc tests/sources-enterprise-test.sh tests/menu-action-status-test.sh tests/sources-cancellation-test.sh tests/sources-write-failure-test.sh
